@@ -102,3 +102,8 @@ export async function embedQuery(text: string, apiKey: string): Promise<number[]
 function sleep(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms));
 }
+
+// Embedding cost note:
+// nvidia/nv-embedcode-7b-v1 is free on NVIDIA NIM.
+// Rate limits apply — the 500ms delay between batches handles this gracefully.
+// For repos with 5,000+ chunks, indexing typically takes 3–8 minutes.
