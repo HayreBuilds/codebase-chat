@@ -181,6 +181,8 @@ If this tool saved you time, a ⭐ on GitHub helps others find it.
 
 ## Badge
 
+Add this to your own project's README to show you use codebase-chat:
+
 ```md
-[![codebase-chat](https://img.shields.io/badge/AI-codebase--chat-blue)](https://github.com/yourusername/codebase-chat)
+[![codebase-chat](https://img.shields.io/badge/AI-codebase--chat-blue)](https://github.com/HayreBuilds/codebase-chat)
 ```
