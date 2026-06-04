@@ -1,0 +1,5 @@
+src/
+*.ts
+!dist/
+setup.sh
+.codebase-chat/
