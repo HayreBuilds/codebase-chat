@@ -1,0 +1,43 @@
+{
+  "name": "codebase-chat",
+  "version": "1.0.0",
+  "description": "Talk to any GitHub repo or local codebase in natural language. Powered by NVIDIA NIM free endpoints.",
+  "bin": {
+    "codebase-chat": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "codebase",
+    "rag",
+    "nvidia",
+    "nim",
+    "embeddings",
+    "cli",
+    "developer-tools",
+    "code-search"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
+}
