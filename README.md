@@ -172,3 +172,15 @@ Only Node.js built-ins. No `node_modules`, no lockfile, no supply chain risk. Re
 ## License
 
 MIT
+
+---
+
+## Star History
+
+If this tool saved you time, a ⭐ on GitHub helps others find it.
+
+## Badge
+
+```md
+[![codebase-chat](https://img.shields.io/badge/AI-codebase--chat-blue)](https://github.com/yourusername/codebase-chat)
+```
