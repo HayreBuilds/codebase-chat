@@ -1,191 +1,122 @@
-# codebase-chat
+# 💬 codebase-chat
 
-[![codebase-chat](https://img.shields.io/badge/AI-codebase--chat-blue)](https://github.com/HayreBuilds/codebase-chat)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/HayreBuilds/codebase-chat/ci.yml?branch=main)](https://github.com/HayreBuilds/codebase-chat/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![NVIDIA NIM](https://img.shields.io/badge/NVIDIA-NIM-76B900?logo=nvidia&logoColor=white)](https://build.nvidia.com)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/HayreBuilds/codebase-chat/pulls)
+[![Star History](https://img.shields.io/github/stars/HayreBuilds/codebase-chat?style=social)](https://github.com/HayreBuilds/codebase-chat/stargazers)
 
-> Talk to any GitHub repo or local codebase in plain English. Powered by NVIDIA NIM free endpoints.
+**AI code Q&A using free NVIDIA endpoints. Talk to any GitHub repo or local codebase in plain English.**
 
-```
-$ codebase-chat vercel/next.js
+> Junior devs, code reviewers, and architecture enthusiasts—meet your new best friend. **codebase-chat** clones, indexes, and lets you interrogate any repository with the power of 550B parameter models.
 
-  ◆ codebase-chat
+---
 
-  ✔ Found existing index — loading...
-  ✔ Loaded index: 4,821 chunks from 312 files
+## 🚀 Quick Start
 
-  Codebase Chat — vercel-next.js
-  312 files · 4,821 chunks · primary language: typescript
-  Type your question, or: /help /stats /clear /exit
+```bash
+# Chat with any public GitHub repository
+npx codebase-chat vercel/next.js
 
-  You: How does the App Router handle server components?
-
-  Assistant: The App Router's server component handling lives primarily in
-  packages/next/src/server/app-render/app-render.tsx...
-
-  In getRSCPayload() (line 847), Next.js serializes React Server Components
-  using the Flight protocol. The key flow is:
-
-  1. createStaticHandler() resolves the route segment tree
-  2. renderToReadableStream() from react-server-dom-webpack streams RSC payload
-  3. The client receives the payload and hydrates via useServerResponse()
-
-  The separation between server and client boundaries is enforced in
-  packages/next/src/build/analysis/get-page-static-info.ts where it checks
-  for 'use client' and 'use server' directives...
-
-  You: What caching strategies does it use?
+# Chat with your current local directory
+codebase-chat .
 ```
 
 ---
 
-## Install
+## ✨ Key Features
+
+- **🌐 Remote Cloning**: Clones any public repository (user/repo or full URL) instantly.
+- **🧠 Semantic Indexing**: Uses `nvidia/nv-embedcode-7b-v1` to create high-dimensional embeddings of your code.
+- **💬 Streaming Q&A**: Real-time streaming answers from `Nemotron-Ultra` (550B parameter reasoning model).
+- **📂 Instant Load**: Index is saved to `.codebase-chat/index.json` for lightning-fast subsequent runs.
+- **🎨 Interactive REPL**: Built-in shell with `/stats`, `/clear`, and `/help` commands.
+- **⚡ Zero Setup**: No local LLM to install. Powered by free NVIDIA NIM endpoints.
+
+---
+
+## 💻 Installation
 
 ```bash
 npm install -g codebase-chat
 ```
 
-Or run without installing:
-```bash
-npx codebase-chat vercel/next.js
-```
-
-**Get your free NVIDIA API key:** [build.nvidia.com](https://build.nvidia.com) → Sign in → Copy API Key
-
-## Usage
-
-```bash
-# Set your API key once
-export NVIDIA_API_KEY="nvapi-..."
-
-# Chat with any public GitHub repo
-codebase-chat vercel/next.js
-codebase-chat expressjs/express
-codebase-chat django/django
-
-# Full GitHub URL also works
-codebase-chat https://github.com/facebook/react
-
-# Chat with a local project
-codebase-chat ./my-project
-codebase-chat /path/to/project
-
-# Ask a single question (non-interactive)
-codebase-chat vercel/next.js -q "How does routing work?"
-
-# Force reindex (if codebase changed)
-codebase-chat ./my-project --reindex
-
-# Use a different model
-codebase-chat ./my-project --model meta/llama-3.3-70b-instruct
-
-# Retrieve more context chunks
-codebase-chat ./my-project --top-k 15
-
-# Pass API key directly
-codebase-chat ./my-project --api-key nvapi-...
-```
-
-## How It Works
-
-```
-GitHub URL / Local Path
-        ↓
-  Clone (shallow, depth=1)
-        ↓
-  Walk all code files
-  (filters: node_modules, .git, dist, etc.)
-        ↓
-  Chunk into 80-line segments
-  with 15-line overlap
-        ↓
-  Embed with nvidia/nv-embedcode-7b-v1
-  (free NVIDIA NIM endpoint)
-        ↓
-  Save to .codebase-chat/index.json
-  (stays local, never uploaded)
-        ↓
-  Your question → embed query →
-  cosine similarity search →
-  top-K most relevant chunks
-        ↓
-  Chunks + question → Nemotron-Ultra
-  (550B param reasoning model, free)
-        ↓
-  Streamed answer with file + line refs
-```
-
-The index is saved locally in `.codebase-chat/index.json`. Second time you run it on the same repo, it loads instantly from cache — no re-embedding needed.
-
-## Example Questions
-
-```
-You: Where is authentication handled?
-You: How does the request lifecycle work?
-You: What database is this using and where are the models defined?
-You: Find all API endpoints
-You: How are errors handled globally?
-You: What tests exist and how do I run them?
-You: Explain the folder structure
-You: Where would I add a new feature for X?
-You: What does this codebase do overall?
-You: Are there any security concerns I should know about?
-```
-
-## Supported Languages
-
-TypeScript, JavaScript, Python, Go, Rust, Java, Kotlin, C/C++, C#, PHP, Swift, Ruby, Scala, Dart, Lua, SQL, GraphQL, Bash, YAML, Terraform, Vue, Svelte, HTML, CSS, and more.
-
-Files over 512KB and binary files are automatically skipped.
-
-## Commands (in chat)
-
-| Command | What it does |
-|---|---|
-| `/stats` | Show index statistics (files, chunks, languages) |
-| `/clear` | Clear conversation history |
-| `/help` | Show available commands |
-| `/exit` | Exit |
-
-## Index Storage
-
-The index is saved at `.codebase-chat/index.json` inside the repo directory. Add it to `.gitignore` if you don't want to commit it:
-
-```
-.codebase-chat/
-```
-
-## Privacy
-
-- Your code is sent to NVIDIA's API only for embedding (chunked, not the full repo)
-- The index is stored locally on your machine
-- Questions and retrieved code are sent to NVIDIA's chat API
-- NVIDIA's free tier [privacy policy](https://www.nvidia.com/en-us/about-nvidia/privacy-policy/) applies
-
-## Powered By (free NVIDIA NIM endpoints)
-
-- **`nvidia/nv-embedcode-7b-v1`** — Code-specific embedding model for semantic search
-- **`nvidia/nemotron-3-ultra-550b-a55b`** — 550B parameter reasoning model with 1M context window for answering questions
-
-Both endpoints are completely free at [build.nvidia.com](https://build.nvidia.com).
-
-## Zero Dependencies
-
-Only Node.js built-ins. No `node_modules`, no lockfile, no supply chain risk. Requires Node.js 18+ and `git` for cloning remote repos.
-
-## License
-
-MIT
+### Get your free NVIDIA API key
+1. Go to [build.nvidia.com](https://build.nvidia.com)
+2. Sign in and copy your API Key.
+3. Export it in your terminal: `export NVIDIA_API_KEY="nvapi-..."`
 
 ---
 
-## Star History
+## 🛠️ Usage Examples
 
-If this tool saved you time, a ⭐ on GitHub helps others find it.
+### Question a Repository
+```bash
+# Single question mode
+codebase-chat facebook/react -q "How does the virtual DOM reconciliation work?"
 
-## Badge
+# Full interactive mode
+codebase-chat django/django
+```
+
+### Advanced Options
+```bash
+# Index with a different embedding model
+codebase-chat . --embed-model nv-embed-qa-4
+
+# Force a re-index if code has changed
+codebase-chat . --reindex
+
+# Limit context to top 15 most relevant chunks
+codebase-chat . --top-k 15
+```
+
+---
+
+## 🔍 How it Works: The RAG Engine
+
+1. **Cloner**: Pulls the remote repository (shallow clone, depth=1) to a temporary directory.
+2. **Walker**: Scans every source file, ignoring binary assets and `node_modules`.
+3. **Embedder**: Chunks code into 80-line segments with overlap and generates vectors.
+4. **Vector Store**: Performs local cosine similarity search to find relevant context.
+5. **LLM**: Passes the user question + relevant code context to `Nemotron-Ultra` for a final, grounded answer.
+
+---
+
+## ⚙️ Configuration Options
+
+| Option | Default | Description |
+|:---|:---|:---|
+| `--api-key <key>` | `NVIDIA_API_KEY` | Your NVIDIA NIM API key |
+| `--top-k <n>` | `5` | Number of context chunks to provide to the LLM |
+| `--model <id>` | `nemotron-ultra` | The reasoning model to use |
+| `--reindex` | `false` | Ignore local cache and re-embed the codebase |
+
+---
+
+## 🤝 Contributing
+
+We love contributions! Check out our [Contributing Guide](CONTRIBUTING.md) to get started.
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+
+## 💖 Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=HayreBuilds/codebase-chat&type=Date)](https://star-history.com/#HayreBuilds/codebase-chat&Date)
+
+---
+
+## 🛡️ Badge
+
+Add this to your own project's README to show you use **codebase-chat**:
 
 [![codebase-chat](https://img.shields.io/badge/AI-codebase--chat-blue)](https://github.com/HayreBuilds/codebase-chat)
-
-Add this to your own project's README to show you use codebase-chat:
 
 ```md
 [![codebase-chat](https://img.shields.io/badge/AI-codebase--chat-blue)](https://github.com/HayreBuilds/codebase-chat)
