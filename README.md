@@ -1,5 +1,7 @@
 # codebase-chat
 
+[![codebase-chat](https://img.shields.io/badge/AI-codebase--chat-blue)](https://github.com/HayreBuilds/codebase-chat)
+
 > Talk to any GitHub repo or local codebase in plain English. Powered by NVIDIA NIM free endpoints.
 
 ```
@@ -180,6 +182,8 @@ MIT
 If this tool saved you time, a ⭐ on GitHub helps others find it.
 
 ## Badge
+
+[![codebase-chat](https://img.shields.io/badge/AI-codebase--chat-blue)](https://github.com/HayreBuilds/codebase-chat)
 
 Add this to your own project's README to show you use codebase-chat:
 
