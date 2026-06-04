@@ -163,3 +163,9 @@ export function getLanguage(filePath: string): string {
   const ext = path.extname(filePath).toLowerCase();
   return LANGUAGE_MAP[ext] ?? "text";
 }
+
+// Performance note:
+// For very large monorepos (10,000+ files), consider setting a tighter
+// extension filter via --extensions flag or increasing MAX_FILE_SIZE.
+// The chunking with 15-line overlap is a tradeoff: more overlap = better
+// context continuity, but more chunks = more embedding API calls.
